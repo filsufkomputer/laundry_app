@@ -1,0 +1,9 @@
+# Normalize line endings across OSes on GitHub
+* text=auto eol=lf
+
+# Explicitly mark binary assets
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

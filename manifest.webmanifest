@@ -1,0 +1,26 @@
+{
+  "name": "Papa Lolo Laundry POS",
+  "short_name": "Papa Lolo",
+  "description": "Aplikasi Kasir POS & Operasional Laundry Offline-First untuk Android",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d2b2f",
+  "theme_color": "#0d2b2f",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "public/assets/icons/app-icon.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "public/assets/icons/app-icon-foreground.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

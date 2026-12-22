@@ -1,0 +1,474 @@
+:root {
+  --bg-canvas: #0f172a;
+  --bg-panel: #1e293b;
+  --border-panel: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --bezel-outer: #111827;
+  --bezel-border: #374151;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.workbench {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+
+/* Top Control Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid var(--border-panel);
+  backdrop-filter: blur(8px);
+  z-index: 20;
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.brand-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-select,
+.ctrl-btn {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-panel);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ctrl-select:hover,
+.ctrl-btn:hover {
+  background: #273449;
+  border-color: #475569;
+}
+
+.ctrl-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.ctrl-btn.primary {
+  background: #059669;
+  border-color: #059669;
+  color: #fff;
+}
+
+.ctrl-btn.primary:hover {
+  background: #047857;
+}
+
+.ctrl-link {
+  text-decoration: none;
+}
+
+/* Main Workspace: Stage + Audit Drawer */
+.workspace-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace-body.drawer-collapsed {
+  grid-template-columns: 1fr 0;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: auto;
+}
+
+.device-meta {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border-panel);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.device-scale-wrapper {
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+}
+
+/* Realistic Android Device Chassis */
+.android-chassis {
+  position: relative;
+  background: var(--bezel-outer);
+  border: 3px solid var(--bezel-border);
+  border-radius: 38px;
+  padding: 12px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.android-chassis.tablet {
+  border-radius: 26px;
+  padding: 14px;
+}
+
+/* Hardware Side Buttons */
+.android-chassis::before,
+.android-chassis::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  width: 3px;
+  background: #4b5563;
+  border-radius: 0 3px 3px 0;
+}
+
+.android-chassis::before {
+  top: 96px;
+  height: 54px;
+}
+
+.android-chassis::after {
+  top: 166px;
+  height: 36px;
+}
+
+/* Inner Screen */
+.android-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.android-chassis.tablet .android-screen {
+  border-radius: 14px;
+}
+
+/* Android Status Bar */
+.android-statusbar {
+  position: relative;
+  height: 28px;
+  padding: 0 16px;
+  background: #0d2b2f;
+  color: #f6f4ef;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.android-camera-hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #020617;
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.android-chassis.tablet .android-camera-hole {
+  display: none;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+}
+
+/* App Iframe Viewport */
+.android-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #f3f4f6;
+}
+
+.android-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #f3f4f6;
+}
+
+/* Safe-Area Overlay Guide */
+.safe-area-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: none;
+  z-index: 10;
+}
+
+.safe-area-overlay.visible {
+  display: block;
+}
+
+.safe-band-top,
+.safe-band-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: 9px;
+  font-weight: 700;
+  color: #f43f5e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.04em;
+}
+
+.safe-band-top {
+  top: 0;
+  height: 12px;
+  background: rgba(244, 63, 94, 0.14);
+  border-bottom: 1px dashed rgba(244, 63, 94, 0.7);
+}
+
+.safe-band-bottom {
+  bottom: 0;
+  height: 16px;
+  background: rgba(244, 63, 94, 0.14);
+  border-top: 1px dashed rgba(244, 63, 94, 0.7);
+}
+
+/* Android System Navigation Bar */
+.android-navbar {
+  flex-shrink: 0;
+  background: #0f172a;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.android-navbar.mode-gesture {
+  height: 20px;
+}
+
+.android-navbar.mode-gesture .nav-buttons {
+  display: none;
+}
+
+.android-navbar.mode-gesture .gesture-pill {
+  display: block;
+  width: 112px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(226, 232, 240, 0.75);
+}
+
+.android-navbar.mode-buttons {
+  height: 42px;
+}
+
+.android-navbar.mode-buttons .gesture-pill {
+  display: none;
+}
+
+.android-navbar.mode-buttons .nav-buttons {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.android-nav-btn {
+  background: transparent;
+  border: 0;
+  color: #e2e8f0;
+  font-size: 15px;
+  width: 48px;
+  height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.android-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Right UI/UX Audit Panel */
+.audit-panel {
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border-panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace-body.drawer-collapsed .audit-panel {
+  border-left: 0;
+}
+
+.audit-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.audit-header h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.audit-content {
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.audit-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border-panel);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.audit-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.badge.pass {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.badge.warn {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.badge.fail {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+}
+
+.audit-desc {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.audit-list {
+  margin: 6px 0 0 0;
+  padding-left: 16px;
+  color: #cbd5e1;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.audit-tip {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 11px;
+  color: #bfdbfe;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .workspace-body {
+    grid-template-columns: 1fr;
+  }
+  .audit-panel {
+    display: none;
+  }
+}

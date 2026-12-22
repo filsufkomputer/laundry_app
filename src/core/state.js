@@ -1,0 +1,55 @@
+/**
+ * Centralized UI runtime state (in-memory).
+ * Persistent domain data lives in src/data/repositories/*.
+ */
+export const appState = {
+  activeTab: 'tab-home',
+  activeView: null,
+  subTabs: {
+    mesin: 'sub-mesin-monitor',
+    keuangan: 'sub-keuangan-harian',
+  },
+  fabOpen: false,
+  posFilter: 'all',
+  posSearch: '',
+  productFilter: 'all',
+  productSearch: '',
+  customerSearch: '',
+  stockSearch: '',
+  cart: [],
+  products: [],
+  customers: [],
+  users: [],
+  members: [],
+  expensesFiltered: [],
+  dailyExport: [],
+  dailyExpensesExport: [],
+  monthlyExport: [],
+  yearlyExport: [],
+  monthlyPiutangExport: [],
+  monthlyStockPurchaseExport: [],
+  machineLogs: [],
+  currentMemberSaldo: 0,
+  pendingOrderData: null,
+  pendingPiutangNota: null,
+  lastProcessedRfid: '',
+  dailyCashSummary: {
+    pendapatanPenjualan: 0,
+    totalTopup: 0,
+    pembayaranPiutang: 0,
+    totalOmsetGabungan: 0,
+    piutangBaru: 0,
+    qris: 0,
+    pengeluaran: 0,
+    totalTunaiAkhir: 0,
+  },
+  charts: {
+    monthlyDaily: null,
+    yearly: null,
+  },
+  timers: {
+    machinePoll: null,
+    rfidPoll: null,
+    toast: null,
+  },
+};

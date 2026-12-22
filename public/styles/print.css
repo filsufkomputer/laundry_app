@@ -1,0 +1,85 @@
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+
+    html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+    }
+
+    /* Sembunyikan semua elemen lain agar tidak memakan ruang di Android WebView/Print */
+    body > *:not(#modalStruk) {
+        display: none !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    #modalStruk {
+        display: block !important;
+        position: static !important;
+        width: 58mm !important;
+        max-width: 58mm !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+    }
+
+    #modalStruk > div {
+        width: 58mm !important;
+        max-width: 58mm !important;
+        padding: 1mm 1.5mm !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
+
+    /* Dukungan jika kertas 80mm diaktifkan */
+    body.print-80mm #modalStruk,
+    body.print-80mm #modalStruk > div {
+        width: 80mm !important;
+        max-width: 80mm !important;
+    }
+
+    #strukLogoImg {
+        display: block !important;
+        max-height: 16mm !important;
+        max-width: 42mm !important;
+        margin: 0 auto 2mm auto !important;
+        filter: grayscale(100%) contrast(150%);
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    #modalStruk, #modalStruk * {
+        font-family: 'Courier New', Courier, monospace !important;
+        color: #000000 !important;
+    }
+
+    pre#strukText {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow: visible !important;
+        border: none !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}

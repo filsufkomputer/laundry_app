@@ -1,0 +1,10 @@
+# File lokal, dokumentasi internal, dan skrip Python tidak di-deploy ke Vercel publik
+.git
+.gitignore
+.editorconfig
+.vercel
+README.md
+capacitor.config.json
+docs/
+tools/dev_server.py
+tests/smoke_check.py

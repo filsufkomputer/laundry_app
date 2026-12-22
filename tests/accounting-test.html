@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accounting &amp; Rollback Unit Tests — Papa Lolo Laundry</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d2b2f;
+      color: #f6f4ef;
+      margin: 0;
+      padding: 24px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px 0; }
+    .summary {
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      margin: 14px 0 20px 0;
+      font-size: 14px;
+    }
+    .summary.pass { background: #0e9f9a; color: #fff; }
+    .summary.fail { background: #d94e3f; color: #fff; }
+    .case {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .case.pass { border-left: 4px solid #2dd4bf; }
+    .case.fail { border-left: 4px solid #fb7185; }
+    .err { color: #fda4af; font-family: monospace; margin-top: 6px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Automated Accounting &amp; Rollback Test Suite</h1>
+    <p style="opacity:0.75;font-size:13px;margin:0;">Menjalankan 8 skenario uji terhadap modul produksi dengan <code>InMemoryStorageAdapter</code> terisolasi (tanpa mengubah data localStorage Anda).</p>
+    <div id="testSummary" class="summary">Menjalankan pengujian...</div>
+    <div id="testCases"></div>
+  </div>
+  <script type="module" src="./accounting-test.js"></script>
+</body>
+</html>

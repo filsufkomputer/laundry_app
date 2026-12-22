@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/preview",
@@ -42,7 +43,7 @@
       ]
     },
     {
-      "source": "/public/(vendor|assets)/(.*)",
+      "source": "/public/vendor/:path*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -51,7 +52,16 @@
       ]
     },
     {
-      "source": "/(src|public/styles|tools/android-preview)/(.*)",
+      "source": "/public/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/public/styles/:path*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -60,7 +70,43 @@
       ]
     },
     {
-      "source": "/(index\\.html|preview\\.html|manifest\\.webmanifest)",
+      "source": "/src/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/tools/android-preview/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/preview.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
       "headers": [
         {
           "key": "Cache-Control",

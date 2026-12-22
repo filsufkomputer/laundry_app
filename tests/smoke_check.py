@@ -182,6 +182,8 @@ def check_security_policies(errors: list[str]) -> None:
         try:
             data = json.loads((ROOT / json_file).read_text(encoding="utf-8"))
             if json_file == "vercel.json":
+                if data.get("outputDirectory") != ".":
+                    errors.append("vercel.json: outputDirectory must be '.' because public/ directory exists at root")
                 for rw in data.get("rewrites", []):
                     dest = rw.get("destination", "").lstrip("/")
                     if dest and not (ROOT / dest).exists():
